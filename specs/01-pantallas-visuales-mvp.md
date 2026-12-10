@@ -89,6 +89,7 @@ No se guarda nada fuera de la memoria del navegador.
 | `app/auth/page.tsx` | Monta `AuthForm`. |
 | `app/hall-of-fame/page.tsx` | Monta `HallOfFame`. |
 | `app/not-found.tsx` | 404 arcade. |
+| `eslint.config.mjs` (modifica) | Ignora `references/**`. |
 | `app/globals.css` (si hace falta) | Ajustes para enlaces que en la plantilla eran botones o `div`. |
 | `components/session-provider.tsx` | Cliente. |
 | `components/nav.tsx` | Cliente. |
@@ -175,6 +176,8 @@ Para comparar, la plantilla se sirve por HTTP (por ejemplo, `python3 -m http.ser
 - **Sí:** `components/` y `lib/` en la raíz. `app/` queda para rutas.
 - **Sí:** misma apariencia con `<Link>` y botones reales. **No:** copiar los elementos con `onClick` que no funcionan con teclado.
 - **Sí:** 404 con estilo propio. La plantilla deja la pantalla en blanco.
+- **Sí:** el nivel sube uno por cada 2500 puntos, empezando en 01. **No:** la regla de la plantilla, que sube a 02 o 03 con los primeros puntos.
+- **Sí:** el lint ignora `references/**`. Son maquetas que usan variables globales del navegador y no forman parte de la aplicación.
 - **Sí:** el reproductor y el formulario de acceso se reinician al salir de la pantalla, como en la plantilla.
 - **Sí:** la biblioteca y el salón conservan búsqueda, filtro y pestaña al volver. Es el comportamiento por defecto de Next con `cacheComponents` y difiere de la plantilla.
 
@@ -187,7 +190,7 @@ Para comparar, la plantilla se sirve por HTTP (por ejemplo, `python3 -m http.ser
 | Con `cacheComponents`, Next oculta las páginas en lugar de desmontarlas y el estado sobrevive a la navegación. | Reiniciar el estado en la limpieza de un `useLayoutEffect` en `GamePlayer` y `AuthForm`. Ver `docs/app/guides/preserving-ui-state.md`. |
 | Un nombre de jugador copiado a estado al montar queda desactualizado al cambiar de sesión. | Derivarlo de `useSession()` en el render y guardar en estado solo lo que escriba el usuario. |
 | `usePathname` en `Nav` puede exigir `<Suspense>` en rutas con parámetros desconocidos. | Envolver la parte que lo usa en `<Suspense>` con la barra sin enlace activo como fallback. |
-| El cálculo de nivel de la plantilla usa `setState` dentro de un efecto y el lint puede rechazarlo. | Actualizar el nivel desde el propio intervalo. |
+| El cálculo de nivel de la plantilla usa `setState` dentro de un efecto y el lint puede rechazarlo. | Calcular el nivel a partir de la puntuación, sin estado propio. |
 | Un `<Link>` con clases `btn` o `card` puede verse subrayado o con color de enlace. | Corregirlo en `app/globals.css`. |
 
 ---
