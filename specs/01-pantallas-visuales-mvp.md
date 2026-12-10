@@ -1,6 +1,6 @@
 # SPEC 01 — Pantallas visuales del MVP
 
-> **Estado:** Aprobado
+> **Estado:** Implemented
 > **Depende de:** ninguno
 > **Fecha:** 2026-12-09
 > **Objetivo:** Implementar en Next.js todas las pantallas de `references/templates/` como interfaz navegable con datos de ejemplo y sin ningún juego real.
