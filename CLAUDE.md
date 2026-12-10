@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
+## Skills
+
+Usa siempre /frontned-design para diseñar la interfaz de usuario.
+
 ## Project
 
 Arcade Vault is a platform for playing games online and competing for the highest score. `README.md` is written in Spanish.
@@ -45,4 +49,9 @@ Read `node_modules/next/dist/docs/app/getting-started/caching.md` before adding 
 
 Tailwind runs as a Turbopack loader (`@tailwindcss/turbopack`, configured under `turbopack.rules` in `next.config.ts`). There is no PostCSS or `tailwind.config` file.
 
-Theme tokens live in `app/globals.css`: CSS variables on `:root`, exposed to Tailwind through `@theme inline`. Dark mode follows `prefers-color-scheme`. `app/layout.tsx` loads the Geist fonts as variables, but the `body` rule in `globals.css` still sets `Arial`, so Geist applies only where `font-sans` or `font-mono` is used.
+`app/globals.css` is the global theme, ported from `references/templates/styles.css`. The templates in `references/templates/` are the visual source of truth: reuse their class names (`av-*`, `btn`, `card`, `chip`, and so on) so screens match them.
+
+- The app is dark only. Colors and fonts are CSS variables on `:root`, also exposed to Tailwind through `@theme inline` (`text-cyan`, `bg-bg-2`, `font-pixel`).
+- Template rules sit in `@layer base` and `@layer components`, so Tailwind utilities override them.
+- Tailwind preflight is not imported, because the templates rely on browser default styles.
+- Fonts (Press Start 2P, JetBrains Mono, Courier Prime) load through `next/font` in `app/layout.tsx`, which also renders the background layers and the `#root` wrapper the theme expects.
